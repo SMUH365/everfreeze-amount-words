@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>b640979b-8c7e-4e5c-a07c-df25ebc92c06</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Ever Freeze Air Conditioner</ProviderName>
+  <DefaultLocale>en-IN</DefaultLocale>
+  <DisplayName DefaultValue="Ever Freeze Amount in Words" />
+  <Description DefaultValue="Convert amounts into Indian Rupees and Paise in words in Excel." />
+  <IconUrl DefaultValue="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" />
+  <HighResolutionIconUrl DefaultValue="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" />
+  <SupportUrl DefaultValue="https://learn.microsoft.com/en-us/office/dev/add-ins/excel/custom-functions-overview" />
+  <AppDomains>
+    <AppDomain>https://smuh365.github.io/everfreeze-amount-words</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Workbook" />
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="CustomFunctionsRuntime" MinVersion="1.3" />
+      <Set Name="SharedRuntime" MinVersion="1.1" />
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://smuh365.github.io/everfreeze-amount-words/taskpane.html" />
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <Runtimes>
+          <Runtime resid="Taskpane.Url" lifetime="long" />
+        </Runtimes>
+        <AllFormFactors>
+          <ExtensionPoint xsi:type="CustomFunctions">
+            <Script><SourceLocation resid="Functions.Script.Url" /></Script>
+            <Page><SourceLocation resid="Taskpane.Url" /></Page>
+            <Metadata><SourceLocation resid="Functions.Metadata.Url" /></Metadata>
+            <Namespace resid="Functions.Namespace" />
+          </ExtensionPoint>
+        </AllFormFactors>
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title" />
+            <Description resid="GetStarted.Description" />
+            <LearnMoreUrl resid="GetStarted.LearnMoreUrl" />
+          </GetStarted>
+          <FunctionFile resid="Taskpane.Url" />
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="EverFreezeAmountWordsGroup">
+                <Label resid="CommandsGroup.Label" />
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16x16" />
+                  <bt:Image size="32" resid="Icon.32x32" />
+                  <bt:Image size="80" resid="Icon.80x80" />
+                </Icon>
+                <Control xsi:type="Button" id="EverFreezeAmountWordsButton">
+                  <Label resid="TaskpaneButton.Label" />
+                  <Supertip>
+                    <Title resid="TaskpaneButton.Label" />
+                    <Description resid="TaskpaneButton.Tooltip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16" />
+                    <bt:Image size="32" resid="Icon.32x32" />
+                    <bt:Image size="80" resid="Icon.80x80" />
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane"><SourceLocation resid="Taskpane.Url" /></Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16x16" DefaultValue="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" />
+        <bt:Image id="Icon.32x32" DefaultValue="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" />
+        <bt:Image id="Icon.80x80" DefaultValue="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" />
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Functions.Script.Url" DefaultValue="https://smuh365.github.io/everfreeze-amount-words/functions.js" />
+        <bt:Url id="Functions.Metadata.Url" DefaultValue="https://smuh365.github.io/everfreeze-amount-words/functions.json" />
+        <bt:Url id="Functions.Page.Url" DefaultValue="https://smuh365.github.io/everfreeze-amount-words/functions.html" />
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://learn.microsoft.com/en-us/office/dev/add-ins/excel/custom-functions-overview" />
+        <bt:Url id="Commands.Url" DefaultValue="https://smuh365.github.io/everfreeze-amount-words/commands.html" />
+        <bt:Url id="Taskpane.Url" DefaultValue="https://smuh365.github.io/everfreeze-amount-words/taskpane.html" />
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Functions.Namespace" DefaultValue="EVERFREEZE" />
+        <bt:String id="GetStarted.Title" DefaultValue="Ever Freeze Amount in Words" />
+        <bt:String id="CommandsGroup.Label" DefaultValue="Ever Freeze" />
+        <bt:String id="TaskpaneButton.Label" DefaultValue="Amount in Words" />
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="Use =EVERFREEZE.AMOUNTINWORDS(cell_reference) to convert a value into Indian Rupees and Paise in words." />
+        <bt:String id="TaskpaneButton.Tooltip" DefaultValue="Open the Ever Freeze Amount in Words tool." />
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+  <ExtendedOverrides Url="https://smuh365.github.io/everfreeze-amount-words/shortcuts.json"></ExtendedOverrides>
+</OfficeApp>
