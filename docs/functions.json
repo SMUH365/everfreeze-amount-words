@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/office-js/custom-functions.schema.json",
+  "functions": [{
+    "id": "AMOUNTINWORDS",
+    "name": "AMOUNTINWORDS",
+    "description": "Convert a numeric amount into Indian Rupees and Paise in words, prefixed with INR and ending with Only.",
+    "parameters": [{
+      "name": "amount",
+      "description": "Amount in Indian Rupees. Select a cell reference such as K35.",
+      "type": "number",
+      "dimensionality": "scalar"
+    }],
+    "result": {"type":"string"}
+  }]
+}

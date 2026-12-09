@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ever Freeze Amount in Words</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+body{font-family:"Segoe UI",Arial,sans-serif;margin:20px;color:#202124;line-height:1.45}
+h2{margin:0 0 8px;font-size:19px}.step{padding:12px;border:1px solid #dadce0;border-radius:8px;margin:12px 0}
+button{background:#176b45;color:white;border:0;border-radius:6px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;width:100%;margin-top:6px}
+button:disabled{background:#9aa0a6;cursor:not-allowed}
+#status{margin-top:12px;padding:10px;border-radius:6px;background:#f1f3f4;min-height:20px;overflow-wrap:anywhere}
+#status.ok{background:#e6f4ea;color:#137333}#status.error{background:#fce8e6;color:#b3261e}
+.small{font-size:12px;color:#5f6368}code{background:#f1f3f4;padding:2px 4px;border-radius:3px}
+</style></head>
+<body>
+<h2>Ever Freeze — Amount in Words</h2>
+<p>Insert a live INR amount-in-words formula without changing your invoice's total calculation.</p>
+<div class="step">
+<strong>1. Choose the destination cell</strong>
+<p>Select the blank cell where the words should appear (for example, K37), then click this button.</p>
+<button id="captureDestination" type="button">Use selected cell as destination</button>
+</div>
+<div class="step">
+<strong>2. Choose the amount cell</strong>
+<p>After setting the destination, click the numeric amount cell in the worksheet (for example, K35), then click below.</p>
+<button id="insertFormula" type="button">Insert formula in destination cell</button>
+<div id="status" role="status" aria-live="polite">First select a blank destination cell and click “Use selected cell as destination”.</div>
+</div>
+<p class="small">The formula is <code>=EVERFREEZE.AMOUNTINWORDS(cell)</code>. It updates when the source amount changes. Conversion happens locally in Excel. The add-in will not overwrite a destination cell containing a value or formula.</p>
+<script src="./taskpane.js"></script>
+</body></html>
