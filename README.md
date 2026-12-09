@@ -1,20 +1,20 @@
 # Ever Freeze — INR Amount-in-Words Excel Add-in
 
-A VBA-free Excel add-in for Indian Rupees and Paise. Conversion runs locally inside Excel; invoice values are not sent to the hosting site.
+A VBA-free Excel add-in for Indian Rupees and Paise. Conversion runs locally inside Excel; invoice amounts are not sent to the hosting site.
 
 ## Formula
 
-After installation, enter:
+After installing the add-in, enter:
 
 `=EVERFREEZE.AMOUNTINWORDS(K35)`
 
-While typing the formula, click the numeric amount cell to insert its cell reference.
+While typing the formula, click the numeric source cell to insert its reference.
 
-The result always begins with **INR** and ends with **Only**.
+The result starts with **INR** and ends with **Only**.
 
 Examples:
-- `125000` → INR One Lakh Twenty-Five Thousand Rupees Only
-- `125000.50` → INR One Lakh Twenty-Five Thousand Rupees and Fifty Paise Only
+- `125000` → `INR One Lakh Twenty-Five Thousand Rupees Only`
+- `125000.50` → `INR One Lakh Twenty-Five Thousand Rupees and Fifty Paise Only`
 
 ## Ribbon workflow
 
@@ -24,16 +24,18 @@ Examples:
 4. Select the numeric amount cell (for example K35).
 5. Click **Insert formula in destination cell**.
 
-The add-in writes a live formula and will not overwrite a destination cell containing a value or formula.
+The add-in inserts a live formula and refuses to overwrite a destination cell that already contains data or a formula.
 
-## Keyboard shortcut
+## Hosting
 
-The add-in also registers `Ctrl + Shift + Alt + W`. Microsoft does not currently list the KeyboardShortcuts requirement set under the Office 2024 LTSC common-API availability table. If the shortcut is unavailable in your Excel LTSC build, use the ribbon workflow above.
+GitHub Pages publishes the `/docs` folder from the `main` branch. In repository **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, then select **main** and **/docs**, and save.
 
-## Hosting and installation
+After the site is published, the manifest is available at:
 
-The GitHub Actions workflow deploys the `site/` folder to GitHub Pages. Pages is configured to build and deploy via GitHub Actions.
+`https://smuh365.github.io/everfreeze-amount-words/manifest.xml`
 
-After the site is published, download `manifest.xml` from the repository root and sideload it in Excel via **Home → Add-ins → More Add-ins → Upload My Add-in**.
+Install it in Excel through **Home → Add-ins → More Add-ins → Upload My Add-in** (the wording may vary by Excel build). Once installed in one Windows/Office profile, it is available in copied and newly created workbooks opened in that Excel installation. It must be installed separately on another PC or Office profile.
 
-Once installed in one Excel profile, the function and ribbon command can be used in copied and new workbooks opened in that Excel installation. Other PCs or Windows profiles need a separate installation.
+## Shortcut
+
+The add-in declares `Ctrl + Shift + Alt + W` as an optional shortcut enhancement. Excel LTSC 2024 may not expose the required shortcut API, so use the Home ribbon button if the shortcut is not recognized.
